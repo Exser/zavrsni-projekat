@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Point Break",
+    "releaseDate": "1991-07-12",
+    "director": "Kathryn Bigelow",
+    "screenplay": ["W. Peter Iliff", "Rick King"],
+    "genre": ["Action", "Heist", "Thriller", "Adventure"],
+    "runtime": 122,
+    "producer": ["James Cameron"],
+    "cast": ["Keanu Reeves", "Patrick Swayze", "Lori Petty", "Gary Busey", "James LeGros"],
+    "description": "After a string of bizarre bank robberies in Southern California, with the crooks donning masks of various former presidents, a federal agent, Johnny Utah (Keanu Reeves), infiltrates the suspected gang. But this is no ordinary group of robbers. They're surfers -- led by the charismatic Bodhi (Patrick Swayze) -- who are addicted to the rush of thievery. But when Utah falls in love with a female surfer, Tyler (Lori Petty), who is close to the gang, it complicates his sense of duty.",
+    "ratings": {
+      "imdb": 7.3,
+      "rotten_tomatoes": 68,
+      "letterboxd": 3.8
+    },
+    "cover": "https://resizing.flixster.com/UU1AYpvPToT5RlhI5f76_37m27Y=/206x305/v2/https://resizing.flixster.com/CIIyDzjsnKgGkwiLoHcgbxD10zI=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzA0NTI3NjI1LWYyNGEtNGFjMi04MWVmLThkMDEwMWQ3NGY3MS5qcGc="
+  },
+  {
+    "id": 2,
+    "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "releaseDate": "2003-07-09",
+    "director": "Gore Verbinski",
+    "screenplay": ["Ted Elliott", "Terry Rossio"],
+    "genre": ["Fantasy", "Adventure", "Action"],
+    "runtime": 143,
+    "producer": ["Jerry Bruckheimer"],
+    "cast": ["Johnny Depp", "Orlando Bloom", "Keira Knightley", "Geoffrey Rush", "Jonathan Pryce"],
+    "description": "Capt. Jack Sparrow (Johnny Depp) arrives at Port Royal in the Caribbean without a ship or crew. His timing is inopportune, however, because later that evening the town is besieged by a pirate ship. The pirates kidnap the governor's daughter, Elizabeth (Keira Knightley), who's in possession of a valuable coin that is linked to a curse that has transformed the pirates into the undead. A gallant blacksmith (Orlando Bloom) in love with Elizabeth allies with Sparrow in pursuit of the pirates.",
+    "ratings": {
+      "imdb": 8.1,
+      "rotten_tomatoes": 79,
+      "letterboxd": 4
+    },
+    "cover": "https://resizing.flixster.com/KcGd4vhZDSrLVjoqzT4k_8BRu9g=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p32093_p_v11_ak.jpg"
+  },
+  {
+    "id": 3,
+    "title": "V For Vendetta",
+    "releaseDate": "2005-03-16",
+    "director": "James McTeigue",
+    "screenplay": ["James McTeigue", "Lana Wachowski", "Lilly Wachowski"],
+    "genre": ["Action", "Dystopian", "Thriller", "Mystery"],
+    "runtime": 132,
+    "producer": ["Grant Hill", "Joel Silver", "Lana Wachowski"],
+    "cast": ["Hugo Weaving", "Natalie Portman", "Rupert Graves", "Stephen Rea", "Stephen Fry"],
+    "description": "Following the world war, London is a police state occupied by a fascist government, and a vigilante known only as V uses terrorist tactics to fight the oppressors of the world in which he now lives. When V saves a young woman named Evey from the secret police, he discovers an ally in his fight against England's oppressors.",
+    "ratings": {
+      "imdb": 8.1,
+      "rotten_tomatoes": 73,
+      "letterboxd": 3.9
+    },
+    "cover": "https://resizing.flixster.com/OC2VSv7NnkSUS-0I1tm0fzWQbK8=/206x305/v2/https://resizing.flixster.com/o1EE73Lawr-5nwWZndlOnnphvOI=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzJhOGI3ZDVmLTY2YmQtNDU5ZS1iMDQwLTYzNmM5NGMyYTUzYi5qcGc="
+  }
+]
