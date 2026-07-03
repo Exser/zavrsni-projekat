@@ -1,7 +1,1 @@
-{
-  "id": 1,
-  "username": "admin",
-  "password": "root1234",
-  "role": "ADMIN",
-  "joinDate": "2026-07-02"
-}
+[{"id":1,"username":"admin","password":"root1234","role":"ADMIN","joinDate":"2026-07-02"},{"username":"admin2","password":"root1234","role":"ADMIN","joinDate":"2026-07-02","id":2},{"username":"user1","password":"pass1234","role":"USER","joinDate":"2026-07-02","id":3},{"id":4,"username":"user2","password":"pass1234","role":"USER","joinDate":"2026-07-02"},{"id":5,"username":"user3","password":"pass1234","role":"USER","joinDate":"2026-07-02"}]
