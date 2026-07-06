@@ -6,7 +6,6 @@ const fs = require('fs');
 const http = require('http');
 
 const common = require('./common.js');
-
 router.use(express.json());
 
 const upload = multer({

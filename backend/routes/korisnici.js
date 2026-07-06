@@ -6,7 +6,6 @@ const fs = require('fs');
 const http = require('http');
 
 const common = require('./common.js');
-
 router.use(express.json());
 
 const upload = multer({
@@ -54,7 +53,7 @@ router.route('/')
       res.status(400).send(result.error.details[0].message);
       return;
     }
-    
+
     if (getUsernames().includes(req.body.username)) {
       res.status(400).send('Korisnicko ime je zauzeto');
       return;
@@ -68,7 +67,7 @@ router.route('/')
 
     korisnici.push(req.body);
     common.setJSON('./data/korisnici.json', korisnici);
-    res.send('Korisnik uspjesno dodat');
+    res.json(req.body);
   });
 
 router.route('/:id')
