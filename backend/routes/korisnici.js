@@ -40,6 +40,11 @@ router.route('/')
     res.json(korisnici);
   })
   .post((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja korisnike');
+      return;
+    }
+
     const schema = Joi.object({
       username: Joi.string().required().min(5).max(15),
       password: Joi.string().required().min(8),
@@ -83,6 +88,11 @@ router.route('/:id')
     res.json(korisnik);
   })
   .put((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja korisnike');
+      return;
+    }
+
     const korisnici = common.getJSON('./data/korisnici.json');
     const userIndex = korisnici.findIndex(user => user.id == parseInt(req.params.id));
 
@@ -117,6 +127,11 @@ router.route('/:id')
     res.send('Korisnik uspjesno izmijenjen');
   })
   .delete((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja korisnike');
+      return;
+    }
+
     const korisnici = common.getJSON('./data/korisnici.json');
     const userIndex = korisnici.findIndex(user => user.id == parseInt(req.params.id));
 
@@ -137,23 +152,30 @@ router.route('/:id')
 router.route('/avatar/:id')
   .get((req, res) => {
     const korisnici = common.getJSON('./data/korisnici.json');
+    let avatarFile;
 
     if (korisnici.findIndex(user => user.id == parseInt(req.params.id)) == -1) {
       res.status(404).send('Nije moguce pronaci korisnika');
       return;
     }
 
-    if (!fs.existsSync(`./files/avatars/${req.params.id}.png`)) {
-      res.status(404).send('Ovaj korisnik nema avatar');
-      return;
+    if (fs.existsSync(`./files/avatars/${req.params.id}.png`)) {
+      avatarFile = fs.readFileSync(`./files/avatars/${req.params.id}.png`);
     }
 
-    const avatarFile = fs.readFileSync(`./files/avatars/${req.params.id}.png`);
-    const base64 = Buffer.from(avatarFile).toString('base64');
+    else {
+      avatarFile = fs.readFileSync(`./files/avatars/default.png`);
+    }
 
+    const base64 = Buffer.from(avatarFile).toString('base64');
     res.send(base64);
   })
   .post(upload.single('avatar'), (req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja korisnike');
+      return;
+    }
+
     const korisnici = common.getJSON('./data/korisnici.json');
 
     if (korisnici.findIndex(user => user.id == parseInt(req.params.id)) == -1) {
@@ -164,6 +186,11 @@ router.route('/avatar/:id')
     res.send('Avatar uspjesno kreiran');
   })
   .delete((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja korisnike');
+      return;
+    }
+
     const korisnici = common.getJSON('./data/korisnici.json');
 
     if (korisnici.findIndex(user => user.id == parseInt(req.params.id)) == -1) {

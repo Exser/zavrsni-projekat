@@ -36,6 +36,11 @@ router.route('/')
     res.json(filmovi);
   })
   .post((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja filmove');
+      return;
+    }
+    
     const schema = Joi.object({
       title: Joi.string().required().disallow(null).disallow(""),
       releaseDate: Joi.date().required().disallow(null).disallow(""),
@@ -84,6 +89,11 @@ router.route('/:id')
     res.json(film);
   })
   .put((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja filmove');
+      return;
+    }
+    
     const filmovi = common.getJSON('./data/filmovi.json');
     const filmIndex = filmovi.findIndex(flm => flm.id == parseInt(req.params.id));
 
@@ -123,6 +133,11 @@ router.route('/:id')
     res.send('Film uspjesno izmijenjen');
   })
   .delete((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja filmove');
+      return;
+    }
+    
     const filmovi = common.getJSON('./data/filmovi.json');
     const filmIndex = filmovi.findIndex(flm => flm.id == parseInt(req.params.id));
 
@@ -160,6 +175,11 @@ router.route('/cover/:id')
     res.send(base64);
   })
   .post(upload.single('cover'), (req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja filmove');
+      return;
+    }
+    
     const filmovi = common.getJSON('./data/filmovi.json');
 
     if (filmovi.findIndex(flm => flm.id == parseInt(req.params.id)) == -1) {
@@ -170,6 +190,11 @@ router.route('/cover/:id')
     res.send('Cover uspjesno postavljen');
   })
   .delete((req, res) => {
+    if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
+      res.status(400).send('Samo admin moze da dodaje ili mijenja filmove');
+      return;
+    }
+    
     const filmovi = common.getJSON('./data/filmovi.json');
 
     if (filmovi.findIndex(flm => flm.id == parseInt(req.params.id)) == -1) {
