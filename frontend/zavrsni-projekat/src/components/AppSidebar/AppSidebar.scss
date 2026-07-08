@@ -1,0 +1,41 @@
+.app-sidebar {
+  width: 100%;
+  height: 100%;
+  padding: 0 10px;
+  border-right: 2px solid #5c5c5c;
+  background-color: #fff;
+
+  &__page-list {
+    padding: 5px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    &-item {
+      display: flex;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #c4c4c4;
+      color: #000;
+      font-weight: bold;
+
+      &:hover {
+        border-color: #a026267e;
+        cursor: pointer;
+      }
+
+      &:active {
+        color: #fff;
+        border-color: #a02626;
+        background-color: #a02626;
+      }
+
+      &--link {
+        width: 100%;
+        padding: 7px 10px;
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  }
+}

@@ -1,76 +1,82 @@
 import { createContext } from "react";
 
-async function getJSON(url) {
-  const req = await fetch(url, { method: 'get' });
-
-  if (!req.ok) {
+function getJSON(url) {
+  return fetch(url, { method: 'get' }).then(res => {
+    return res.json().then(result => {
+      return result;
+    });
+  }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
-    const err = await req.text();
-    console.error (err);
-    return;
-  }
 
-  const res = await req.json();
-  return res;
+    err.text().then(error => {
+      console.error(error);
+    });
+  });
 }
 
-async function setJSON(url, method, body) {
-  const req = await fetch(url, { method: method, body: body != undefined ? body : null });
-
-  if (!req.ok) {
+function setJSON(url, method, body) {
+  return fetch(url, { method: method, body: body != undefined ? body : null }).then(res => {
+    return res.json().then(result => {
+      return result;
+    });
+  }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
-    const err = await req.text();
-    console.error (err);
-    return;
-  }
 
-  const res = await req.json();
-  return res;
+    err.text().then(error => {
+      console.error(error);
+    });
+  });
 }
 
-async function getText(url) {
-  const req = await fetch(url, { method: 'get' });
-
-  if (!req.ok) {
+function getText(url) {
+  return fetch(url, { method: 'get' }).then(res => {
+    return res.text().then(result => {
+      return result;
+    });
+  }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
-    const err = await req.text();
-    console.error (err);
-    return;
-  }
 
-  const res = await req.text();
-  return res;
+    err.text().then(error => {
+      console.error(error);
+    });
+  });
 }
 
-async function setText(url, method, body) {
-  const req = await fetch(url, { method: method, body: body != undefined ? body : null });
-
-  if (!req.ok) {
+function setText(url, method, body) {
+  return fetch(url, { method: method, body: body != undefined ? body : null }).then(res => {
+    return res.text().then(result => {
+      return result;
+    });
+  }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
-    const err = await req.text();
-    console.error (err);
-    return;
-  }
 
-  const res = await req.text();
-  return res;
+    err.text().then(error => {
+      console.error(error);
+    });
+  });
+}
+
+function getCurrentUser() {
+  return getJSON(`http://localhost:3000/api/auth/current`).then(res => {
+    return res;
+  });
 }
 
 function logout() {
-  setText(`http://localhost:3000/api/auth/logout`, 'post');
+  return setText(`http://localhost:3000/api/auth/logout`, 'post').then(res => {
+    return res;
+  });
 }
 
-let currentUser = await getJSON(`http://localhost:3000/api/auth/current`);
-
+const currentUser = await getCurrentUser();
 const CurrentUserContext = createContext(currentUser);
-const UserAvatarContext = createContext(await getText(`http://localhost:3000/api/korisnici/avatar/${currentUser.id}`));
 
 export {
   getJSON,
   setJSON,
   getText,
   setText,
+  getCurrentUser,
   logout,
-  CurrentUserContext,
-  UserAvatarContext
+  CurrentUserContext
 };

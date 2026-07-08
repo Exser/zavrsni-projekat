@@ -3,7 +3,7 @@
   padding: 10px;
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid black;
+  border-bottom: 2px solid black;
   background-color: #fff;
 
   &__logo {
@@ -16,9 +16,12 @@
     }
 
     &-icon {
+      width: 100%;
       height: 100%;
 
       &-wrapper {
+        width: 53px;
+        height: 53px;
         border-radius: 50%;
         overflow: hidden;
         height: 100%;

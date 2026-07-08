@@ -1,27 +1,53 @@
 import './AppHeader.scss';
-import { CurrentUserContext, UserAvatarContext, logout } from '../common.js';
-import { useContext, useState } from 'react';
+import { getText, logout, CurrentUserContext } from '../common.js';
+import { useContext, useEffect, useState } from 'react';
 
 function AppHeader() {
   const currentUser = useContext(CurrentUserContext);
-  const userAvatar = useContext(UserAvatarContext);
+  const [userAvatar, setUserAvatar] = useState(null);
 
-  const displayDate = new Date(currentUser.joinDate);
+  useEffect(() => {
+    getText(`http://localhost:3000/api/korisnici/avatar/${currentUser?.id}`).then(avatar => {
+      setUserAvatar(avatar);
+    });
+  }, []);
 
+  const displayDate = new Date(currentUser?.joinDate);
   const [userMenuVisible, setUserMenu] = useState(false);
+
+  function openUserMenu(event) {
+    if (document.querySelector('.app-header__user-menu').hidden == true) {
+      setUserMenu(true);
+    }
+  }
+
+  function closeUserMenu(event) {
+    const userMenuElement = document.querySelector('.app-header__user-menu');
+    const userIconElement = document.querySelector('.app-header__user-icon-wrapper');
+
+    if (!userIconElement.contains(event.target)) {
+      if (!userMenuElement.contains(event.target) && !userMenuElement.hidden) {
+        setUserMenu(false);
+      }
+    }
+  }
+
+  document.addEventListener('click', () => {closeUserMenu(event);}); // Koristi se za zatvaranje menija kad korisnik klikne van njega
 
   return (
     <div className="app-header">
       <div className="app-header__logo-wrapper">
-        <img src="/src/assets/rk-logo.png" alt="Retrokultura logo" className="app-header__logo" />
+        <a href="http://localhost:5173/filmovi">
+          <img src="/src/assets/rk-logo.png" alt="Retrokultura logo" className="app-header__logo" />
+        </a>
       </div>
 
       <div className="app-header__user-wrapper">
-        <div className="app-header__user-icon-wrapper" onClick={() => setUserMenu(true)}>
+        <div className="app-header__user-icon-wrapper" onClick={event => openUserMenu(event)}>
           <img className="app-header__user-icon" src={userAvatar ? "data:image/png;base64," + userAvatar : null} alt="Current user's icon"/>
         </div>
 
-        <div className="app-header__user-menu" hidden={!userMenuVisible} onBlur={() => setUserMenu(false)}>
+        <div className="app-header__user-menu" hidden={!userMenuVisible}>
           <div className="app-header__user-menu-info">
             <div className="app-header__user-menu-info--username">
               <div className="info-label">Username:</div> {currentUser?.username}
