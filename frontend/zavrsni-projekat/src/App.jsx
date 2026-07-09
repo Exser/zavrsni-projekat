@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import "./App.scss";
 import AppHeader from "./components/AppHeader/AppHeader";
 import AppSidebar from "./components/AppSidebar/AppSidebar";
@@ -7,6 +7,8 @@ import KorisniciGrid from "./components/KorisniciGrid/KorisniciGrid";
 import { Routes, Route, useNavigate } from "react-router";
 import AddEditMovie from "./components/AddEditMovie/AddEditMovie";
 import AddEditUser from "./components/AddEditUser/AddEditUser";
+import Login from "./components/Login/Login";
+import { CurrentUserContext } from "./components/common";
 
 function getDisplayPage() {
   switch (document.URL) {
@@ -17,12 +19,25 @@ function getDisplayPage() {
 }
 
 function App(props) {
+  const currentUser = useContext(CurrentUserContext);
+
   const [redirect, setRedirect] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (window.location.href == 'http://localhost:5173/') {
-      setRedirect('/filmovi');
+    if (!currentUser) {
+      setRedirect('/login');
+    }
+
+    else {
+      switch (window.location.href) {
+        case 'http://localhost:5173/':
+          setRedirect('/filmovi');
+          break;
+        case 'http://localhost:5173/login':
+          setRedirect('/');
+          break;
+      }
     }
   
     if (redirect) {
@@ -43,6 +58,7 @@ function App(props) {
 
         <div className="app-content">
           <Routes>
+            <Route exact path="/login" element={<Login></Login>}/>
             <Route exact path="/filmovi" element={<FilmoviGrid></FilmoviGrid>}/>
             <Route exact path="/filmovi/add" element={<AddEditMovie></AddEditMovie>}/>
             <Route exact path="/filmovi/edit/:id" element={<AddEditMovie></AddEditMovie>}/>

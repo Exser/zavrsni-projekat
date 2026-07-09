@@ -80,12 +80,7 @@ function FilmoviGrid() {
     <div className="filmovi-grid">
       <div className="filmovi-grid__top">
         <div className="filmovi-grid__filters-wrapper">
-          <form className="filmovi-grid__filters-form">
-            <div className="filmovi-grid__filters-search">
-              <input type="text" name="search" id="filmovi-grid-search-input" placeholder="Search"/>
-              <i className="fa fa-search"></i>
-            </div>
-          </form>
+          
         </div>
 
         <div className="filmovi-grid__add-btn">

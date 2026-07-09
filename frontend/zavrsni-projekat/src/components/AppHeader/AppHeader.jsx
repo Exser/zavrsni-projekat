@@ -9,13 +9,16 @@ function AppHeader() {
   const [displayDate, setDisplayDate] = useState(null);
 
   useEffect(() => {
-    document.addEventListener('click', () => {closeUserMenu(event);}); // Koristi se za zatvaranje menija kad korisnik klikne van njega
-    setDisplayDate(new Date(currentUser.joinDate));
+    if (currentUser) {
+      document.addEventListener('click', () => {closeUserMenu(event);}); // Koristi se za zatvaranje menija kad korisnik klikne van njega
+      setDisplayDate(new Date(currentUser.joinDate));
 
-    getText(`http://localhost:3000/api/korisnici/avatar/${currentUser?.id}`).then(avatar => {
-      setUserAvatar(avatar);
-    });
-  }, [currentUser]);
+      getText(`http://localhost:3000/api/korisnici/avatar/${currentUser?.id}`).then(avatar => {
+        setUserAvatar(avatar);
+      });
+    }
+    
+  }, []);
 
   const [userMenuVisible, setUserMenu] = useState(false);
 
@@ -44,7 +47,7 @@ function AppHeader() {
         </a>
       </div>
 
-      <div className="app-header__user-wrapper">
+      <div className="app-header__user-wrapper" style={ {visibility: currentUser ? 'visible' : 'hidden'} }>
         <div className="app-header__user-icon-wrapper" onClick={event => openUserMenu(event)}>
           <img className="app-header__user-icon" src={userAvatar ? "data:image/png;base64," + userAvatar : null} alt="Current user's icon"/>
         </div>

@@ -70,12 +70,7 @@ function KorisniciGrid() {
     <div className="korisnici-grid">
       <div className="korisnici-grid__top">
         <div className="korisnici-grid__filters-wrapper">
-          <form className="korisnici-grid__filters-form">
-            <div className="korisnici-grid__filters-search">
-              <input type="text" name="search" id="korisnici-grid-search-input" placeholder="Search"/>
-              <i className="fa fa-search"></i>
-            </div>
-          </form>
+          
         </div>
 
         <div className="korisnici-grid__add-btn">

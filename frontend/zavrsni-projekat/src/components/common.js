@@ -1,6 +1,6 @@
 import { createContext } from "react";
 
-function getJSON(url) {
+function getJSON(url, queryParams) {
   return fetch(url, { method: 'get' }).then(res => {
     return res.json().then(result => {
       return result;
@@ -65,6 +65,7 @@ function getCurrentUser() {
 
 function logout() {
   return setText(`http://localhost:3000/api/auth/logout`, 'post').then(res => {
+    location.reload();
     return res;
   });
 }
