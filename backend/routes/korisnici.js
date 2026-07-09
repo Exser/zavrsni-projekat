@@ -114,8 +114,11 @@ router.route('/:id')
       res.status(400).send(result.error.details[0].message);
       return;
     }
-    
-    if (getUsernames().includes(req.body.username)) {
+
+    const availableUsernames = getUsernames();
+    availableUsernames.splice(userIndex, 1);
+
+    if (availableUsernames.includes(req.body.username)) {
       res.status(400).send('Korisnicko ime je zauzeto');
       return;
     }
@@ -124,7 +127,7 @@ router.route('/:id')
 
     korisnici[userIndex] = req.body;
     common.setJSON('./data/korisnici.json', korisnici);
-    res.send('Korisnik uspjesno izmijenjen');
+    res.json(req.body);
   })
   .delete((req, res) => {
     if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {

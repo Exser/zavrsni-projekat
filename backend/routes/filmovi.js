@@ -73,7 +73,7 @@ router.route('/')
 
     filmovi.push(req.body);
     common.setJSON('./data/filmovi.json', filmovi);
-    res.send('Film uspjesno dodat');
+    res.json(req.body);
   });
 
 router.route('/:id')
@@ -130,7 +130,7 @@ router.route('/:id')
 
     filmovi[filmIndex] = req.body;
     common.setJSON('./data/filmovi.json', filmovi);
-    res.send('Film uspjesno izmijenjen');
+    res.json(req.body);
   })
   .delete((req, res) => {
     if (common.data.currentUser == null || common.data.currentUser.role != 'ADMIN') {
@@ -158,20 +158,22 @@ router.route('/:id')
 router.route('/cover/:id')
   .get((req, res) => {
     const filmovi = common.getJSON('./data/filmovi.json');
+    let coverFile;
 
     if (filmovi.findIndex(flm => flm.id == parseInt(req.params.id)) == -1) {
       res.status(404).send('Nije moguce pronaci film');
       return;
     }
     
-    if (!fs.existsSync(`./files/covers/${req.params.id}.png`)) {
-      res.status(404).send('Ovaj film nema cover');
-      return;
+    if (fs.existsSync(`./files/covers/${req.params.id}.png`)) {
+      coverFile = fs.readFileSync(`./files/covers/${req.params.id}.png`);
+    }
+  
+    else {
+      coverFile = fs.readFileSync(`./files/covers/default.png`);
     }
 
-    const coverFile = fs.readFileSync(`./files/covers/${req.params.id}.png`);
     const base64 = Buffer.from(coverFile).toString('base64');
-
     res.send(base64);
   })
   .post(upload.single('cover'), (req, res) => {

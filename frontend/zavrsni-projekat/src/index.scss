@@ -4,6 +4,8 @@
 
 html {
   height: 100%;
+  --movie-columns: 5;
+  --user-columns: 8;
 }
 
 body {
@@ -13,4 +15,38 @@ body {
 
 #root {
   height: 100%;
+}
+
+@media only screen and (max-width: 1570px) {
+  html {
+    --movie-columns: 4;
+    --user-columns: 7;
+  }
+}
+
+@media only screen and (max-width: 1360px) {
+  html {
+    --movie-columns: 3;
+    --user-columns: 6;
+  }
+}
+
+@media only screen and (max-width: 1106px) {
+  html {
+    --movie-columns: 2;
+    --user-columns: 5;
+  }
+}
+
+@media only screen and (max-width: 1000px) {
+  html {
+    --user-columns: 4;
+  }
+}
+
+@media only screen and (max-width: 815px) {
+  html {
+    --movie-columns: 1;
+    --user-columns: 3;
+  }
 }

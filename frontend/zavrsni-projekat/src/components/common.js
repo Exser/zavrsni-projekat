@@ -8,22 +8,23 @@ function getJSON(url) {
   }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
 
-    err.text().then(error => {
-      console.error(error);
+    return err.text().then(error => {
+      return error;
     });
   });
 }
 
 function setJSON(url, method, body) {
-  return fetch(url, { method: method, body: body != undefined ? body : null }).then(res => {
+  return fetch(url, { method: method, mode:'cors', body: body != undefined ? body : null, headers: { "Content-Type": "application/json" } }).then(res => {
     return res.json().then(result => {
       return result;
     });
   }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
+    console.log(err);
 
-    err.text().then(error => {
-      console.error(error);
+    return err.text().then(error => {
+      return error;
     });
   });
 }
@@ -36,22 +37,22 @@ function getText(url) {
   }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
 
-    err.text().then(error => {
-      console.error(error);
+    return err.text().then(error => {
+      return error;
     });
   });
 }
 
 function setText(url, method, body) {
-  return fetch(url, { method: method, body: body != undefined ? body : null }).then(res => {
+  return fetch(url, { method: method, mode: 'cors', body: body != undefined ? body : null }).then(res => {
     return res.text().then(result => {
       return result;
     });
   }, err => {
     console.error('Dobavljanje resursa nije uspjelo');
 
-    err.text().then(error => {
-      console.error(error);
+    return err.text().then(error => {
+      return error;
     });
   });
 }

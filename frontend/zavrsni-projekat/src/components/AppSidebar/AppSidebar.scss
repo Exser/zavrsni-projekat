@@ -1,12 +1,11 @@
 .app-sidebar {
   width: 100%;
   height: 100%;
-  padding: 0 10px;
+  padding: 15px 10px;
   border-right: 2px solid #5c5c5c;
   background-color: #fff;
 
   &__page-list {
-    padding: 5px 0;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -14,7 +13,7 @@
     &-item {
       display: flex;
       text-align: center;
-      border-radius: 10px;
+      border-radius: 20px;
       border: 2px solid #c4c4c4;
       color: #000;
       font-weight: bold;
